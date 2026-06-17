@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-frost-base text-frost-text antialiased;
+  }
+}
+
+@layer components {
+  /* Frosted glass card: faint translucent fill, thin light border,
+     soft backdrop blur — tuned for the dark-navy theme. */
+  .frost-card {
+    @apply rounded-2xl border border-white/10 bg-white/[0.04]
+           shadow-frost backdrop-blur-md;
+  }
+}
+
+/* Deep icy ambient backdrop for the whole app (dark blue). */
+.frost-bg {
+  background-color: #0a1228;
+  background-image:
+    radial-gradient(60rem 60rem at 50% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
+    radial-gradient(48rem 48rem at 100% 0%, rgba(37, 99, 235, 0.20), transparent 55%),
+    radial-gradient(42rem 42rem at 0% 35%, rgba(14, 165, 233, 0.12), transparent 55%);
+  background-attachment: fixed;
+}
